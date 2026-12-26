@@ -369,19 +369,24 @@ source /python_3_env/bin/activate
 `which python3` -m pip install \$pydeps
 export LD_LIBRARY_PATH="/usr/local/lib:\$LD_LIBRARY_PATH"
 _needs_dbtoepub="false"
-if test "\${_needs_dbtoepub}" = "true"
+if test "\$_needs_dbtoepub" = "true"
 then
-    _local_dbtoepubdir="`pwd`/lib/repos/xslt10-stylesheets/xsl/epub/bin"
-    _local_dbtoepub="\${_local_dbtoepubdir}/dbtoepub"
-    if test -e "\$_local_dbtoepub"
+    myvar_dbtoepubdir="\$PWD/lib/repos/xslt10-stylesheets/xsl/epub/bin"
+    myvar_dbtoepub="\$myvar_dbtoepubdir"
+    myvar_dbtoepub+="/dbtoepub"
+    usr_share_dbtoepub="/usr/share/sgml/docbook/xsl-stylesheets/epub/bin/dbtoepub"
+    if test -e "\$myvar_dbtoepub"
     then
-        export DBTOEPUB="/usr/bin/ruby \$_local_dbtoepub"
-        PATH="\$PATH:\${_local_dbtoepubdir}"
+        export DBTOEPUB="/usr/bin/ruby \$myvar_dbtoepub"
+        PATH+=":\$myvar_dbtoepubdir"
+        which dbtoepub
     elif test -x /usr/bin/dbtoepub
     then
         export DBTOEPUB="/usr/bin/ruby \$(which dbtoepub)"
+    elif test -e "\$usr_share_dbtoepub"
+    then
+        export DBTOEPUB="/usr/bin/ruby \$usr_share_dbtoepub"
     fi
-    which dbtoepub
 fi
 # bash bin/rebuild
 TIDYALL_DATA_DIR="\$HOME/tidyall_d" bash -x bin/run-ci-build.bash
