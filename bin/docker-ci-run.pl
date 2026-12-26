@@ -50,7 +50,7 @@ use File::Basename qw/ basename /;
 my $NOSYNC  = "LD_PRELOAD=/usr/lib64/nosync/nosync.so";
 my $EN      = "export $NOSYNC";
 my $configs = {
-    'debian:12' => Docker::CLI::Wrapper::Container::Config->new(
+    'debian:13' => Docker::CLI::Wrapper::Container::Config->new(
         {
             container                   => "tel_aviv_foss_homesite_debian",
             install_langpack            => "false",
@@ -89,7 +89,6 @@ EOF
                     libgmp-dev
                     libncurses-dev
                     libpcre2-dev
-                    libpcre3-dev
                     libperl-dev
                     libpython3-dev
                     libxml2-dev
@@ -108,7 +107,7 @@ EOF
             ],
         }
     ),
-    'fedora:41' => Docker::CLI::Wrapper::Container::Config->new(
+    'fedora:46' => Docker::CLI::Wrapper::Container::Config->new(
         {
             container                   => "tel_aviv_foss_homesite_fedora",
             install_langpack            => "true",
@@ -129,7 +128,7 @@ EOF
                     libdb-devel
                     libxml2-devel
                     ncurses-devel
-                    pcre-devel
+                    pcre2-devel
                     perl-DBD-SQLite
                     perl-Inline-Python
                     perl-XML-Parser
@@ -352,7 +351,6 @@ set -e -x
 $locale
 $setup_script_cmd
 pydeps="WebTest appdirs beautifulsoup4 bottle bs4 click cookiecutter cssselect lxml numpy pycotap rebookmaker scour soupsieve vnu_validator weasyprint webtest zenfilter"
-sudo -H bash -c "$setup_script_cmd ; `which python3` -m pip install $pip_options \$pydeps"
 cpanm --notest App::Deps::Verify Pod::Xhtml
 # For wml
 cpanm --notest Bit::Vector Carp::Always Class::XSAccessor GD Getopt::Long Image::Size List::MoreUtils Path::Tiny Term::ReadKey
