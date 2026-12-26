@@ -84,8 +84,6 @@ EOF
                     libdbd-sqlite3-perl
                     libexpat1-dev
                     libgd-dev
-                    libgdbm-compat-dev
-                    libgdbm-dev
                     libgmp-dev
                     libncurses-dev
                     libpcre2-dev
@@ -102,7 +100,6 @@ EOF
                     python3-venv
                     python3-virtualenv
                     txt2html
-                    zip
                     /,
             ],
         }
@@ -123,7 +120,6 @@ EOF
                 qw/
                     GraphicsMagick
                     gd-devel
-                    gdbm-devel
                     gmp-devel
                     libdb-devel
                     libxml2-devel
@@ -347,6 +343,7 @@ $setup_script_cmd
 # pydeps="WebTest appdirs beautifulsoup4 bottle bs4 click cookiecutter cssselect lxml numpy pycotap rebookmaker scour soupsieve vnu_validator weasyprint webtest zenfilter"
 rudimentery_pydeps="bottle"
 pydeps="\$rudimentery_pydeps"
+export PERL_CPANM_OPT="--quiet"
 cpanm --notest App::Deps::Verify Pod::Xhtml
 # For wml
 cpanm --notest Bit::Vector Carp::Always Class::XSAccessor GD Getopt::Long Image::Size List::MoreUtils Path::Tiny Term::ReadKey
