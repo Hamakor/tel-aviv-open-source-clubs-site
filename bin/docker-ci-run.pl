@@ -326,18 +326,12 @@ cd ~/source
 if $install_langpack
 then
     $package_manager_install_cmd glibc-langpack-en glibc-locale-source
-    # localedef --verbose --force -i en_US -f UTF-8 en_US.UTF-8
-    # localedef --force -i en_US -f UTF-8 en_US.UTF-8
 fi
 $package_manager_install_cmd @deps
 sudo ln -sf /usr/bin/make /usr/bin/gmake
 EOSCRIPTTTTTTT
 
-    if ($from_snap)
-    {
-        # body...
-    }
-    else
+    if ( not $from_snap )
     {
         $obj->exe_bash_code( { code => $script, } );
         if ( not $cleanrun )
@@ -350,7 +344,9 @@ EOSCRIPTTTTTTT
 set -e -x
 $locale
 $setup_script_cmd
-pydeps="WebTest appdirs beautifulsoup4 bottle bs4 click cookiecutter cssselect lxml numpy pycotap rebookmaker scour soupsieve vnu_validator weasyprint webtest zenfilter"
+# pydeps="WebTest appdirs beautifulsoup4 bottle bs4 click cookiecutter cssselect lxml numpy pycotap rebookmaker scour soupsieve vnu_validator weasyprint webtest zenfilter"
+rudimentery_pydeps="bottle"
+pydeps="\$rudimentery_pydeps"
 cpanm --notest App::Deps::Verify Pod::Xhtml
 # For wml
 cpanm --notest Bit::Vector Carp::Always Class::XSAccessor GD Getopt::Long Image::Size List::MoreUtils Path::Tiny Term::ReadKey
@@ -371,22 +367,10 @@ bash bin/install-git-cmakey-program-system-wide.bash 'git' 'installer' 'https://
 ( cd "\$HOME" && git clone https://github.com/w3c/markup-validator.git )
 pwd
 echo "HOME=\$HOME"
-if false
-then
-    virtualenv -p `which pypy3` /pypyenv
-    source /pypyenv/bin/activate
-else
-    virtualenv -p `which python3` /python_3_env
-    source /python_3_env/bin/activate
-fi
-
+virtualenv -p `which python3` /python_3_env
+source /python_3_env/bin/activate
 `which python3` -m pip install \$pydeps
 export LD_LIBRARY_PATH="/usr/local/lib:\$LD_LIBRARY_PATH"
-cmake_build_is_already_part_of_test_sh='true'
-if test "\$cmake_build_is_already_part_of_test_sh" != "true"
-then
-    true # bash -c "mkdir b ; cd b ; make && cd .. && rm -fr b"
-fi
 _needs_dbtoepub="false"
 if test "\${_needs_dbtoepub}" = "true"
 then
